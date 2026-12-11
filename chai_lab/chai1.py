@@ -908,6 +908,8 @@ def run_folding_on_context(
             nbatch=num_diffn_samples,
             config=_rc,
         )
+        if not combined_restr.is_active():
+            combined_restr = None
 
     with _component_moved_to("diffusion_module.pt", device=device) as diffusion_module:
         for step_idx, (sigma_curr, sigma_next, gamma_curr) in enumerate(
